@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #080810;
+  color: #e2e8f0;
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+/* Subtle scanline texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0f0f1a; }
+::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 2px; }
+
+.neon-text {
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+}
+
+.btn-neon {
+  position: relative;
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  background: linear-gradient(135deg, #6d28d9, #7c3aed);
+  border: 1px solid #8b5cf6;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.45);
+  color: white;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.btn-neon:hover:not(:disabled) {
+  box-shadow: 0 0 32px rgba(124, 58, 237, 0.75);
+  filter: brightness(1.1);
+}
+.btn-neon:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn-neon:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.card {
+  background: #0f0f1a;
+  border: 1px solid #1e1e30;
+  border-radius: 1rem;
+}
